@@ -47,6 +47,7 @@ i18n/
 
 # 构建产物
 target/
+/.artifacts/
 
 # 工具生成目录
 .spec-workflow/
