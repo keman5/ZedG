@@ -1,7 +1,8 @@
 diff --git a/crates/editor/src/editor.rs b/crates/editor/src/editor.rs
+index 21c659f..7d7518a 100644
 --- a/crates/editor/src/editor.rs
 +++ b/crates/editor/src/editor.rs
-@@ -11717,7 +11717,7 @@
+@@ -11708,7 +11708,7 @@ impl Editor {
          }
      }
  
@@ -11,9 +12,10 @@ diff --git a/crates/editor/src/editor.rs b/crates/editor/src/editor.rs
      }
  
 diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
+index 99119dc..eb88156 100644
 --- a/crates/gpui/src/elements/div.rs
 +++ b/crates/gpui/src/elements/div.rs
-@@ -39,7 +39,7 @@
+@@ -39,7 +39,7 @@ use std::{
      mem,
      rc::Rc,
      sync::Arc,
@@ -22,7 +24,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
  };
  
  use super::ImageCacheProvider;
-@@ -655,6 +655,7 @@
+@@ -655,6 +655,7 @@ impl Interactivity {
                  constructor(value.downcast_ref().unwrap(), offset, window, cx).into()
              }),
              external_payload: None,
@@ -30,7 +32,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
          });
      }
  
-@@ -864,10 +865,7 @@
+@@ -864,10 +865,7 @@ pub trait InteractiveElement: Sized {
  
      /// Apply the given style to this element when the mouse hovers over it
      fn hover(mut self, f: impl FnOnce(StyleRefinement) -> StyleRefinement) -> Self {
@@ -42,7 +44,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
          self.interactivity().hover_style = Some(Box::new(f(StyleRefinement::default())));
          self
      }
-@@ -1678,6 +1676,15 @@
+@@ -1678,6 +1676,15 @@ pub trait StatefulInteractiveElement: InteractiveElement {
          self
      }
  
@@ -58,7 +60,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
      /// Registers a callback resolving a payload to offer the platform if a drag started by this
      /// element leaves the window. It is invoked at most once per drag gesture, when the pointer
      /// exits the viewport. Must be called after [`Self::on_drag`], with the same dragged value
-@@ -1813,6 +1820,7 @@
+@@ -1813,6 +1820,7 @@ pub(crate) struct DragListener {
      value: Arc<dyn Any>,
      render: Box<dyn Fn(&dyn Any, Point<Pixels>, &mut Window, &mut App) -> AnyView + 'static>,
      external_payload: Option<ExternalDragPayloadResolver>,
@@ -66,7 +68,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
  }
  
  type ExternalDragPayloadResolver =
-@@ -3016,10 +3024,7 @@
+@@ -3020,10 +3028,7 @@ impl Interactivity {
                          let drag_state_type = drag.value.as_ref().type_id();
                          for (drop_state_type, listener) in &drop_listeners {
                              if *drop_state_type == drag_state_type {
@@ -78,7 +80,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
  
                                  let mut can_drop = true;
                                  if let Some(predicate) = &can_drop_predicate {
-@@ -3062,12 +3067,13 @@
+@@ -3066,12 +3071,13 @@ impl Interactivity {
                      let pending_mouse_down = pending_mouse_down.clone();
                      let hitbox = hitbox.clone();
                      let has_aux_click_listeners = !aux_click_listeners.is_empty();
@@ -94,7 +96,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
                              window.refresh();
                          }
                      }
-@@ -3082,11 +3088,14 @@
+@@ -3086,11 +3092,14 @@ impl Interactivity {
                          }
  
                          let mut pending_mouse_down = pending_mouse_down.borrow_mut();
@@ -111,7 +113,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
                          {
                              *clicked_state.borrow_mut() = ElementClickedState::default();
                              let cursor_offset = event.position - hitbox.origin;
-@@ -3195,7 +3204,8 @@
+@@ -3199,7 +3208,8 @@ impl Interactivity {
                          DispatchPhase::Capture => {
                              let mut pending_mouse_down = pending_mouse_down.borrow_mut();
                              if pending_mouse_down.is_some() && hitbox.is_hovered(window) {
@@ -121,7 +123,7 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
                                  window.refresh();
                              } else if pending_mouse_down.is_some() {
                                  // Clear the pending mouse down event (without firing click handlers)
-@@ -3716,7 +3726,7 @@
+@@ -3720,7 +3730,7 @@ pub struct InteractiveElementState {
      pub(crate) clicked_state: Option<Rc<RefCell<ElementClickedState>>>,
      pub(crate) hover_state: Option<Rc<RefCell<ElementHoverState>>>,
      pub(crate) hover_listener_state: Option<Rc<RefCell<bool>>>,
@@ -131,9 +133,10 @@ diff --git a/crates/gpui/src/elements/div.rs b/crates/gpui/src/elements/div.rs
      /// when an Enter/Space keydown is received while this element is focused,
      /// recording that we are waiting for the matching keyup to fire a keyboard
 diff --git a/crates/language/src/language.rs b/crates/language/src/language.rs
+index 6a4500e..2796a27 100644
 --- a/crates/language/src/language.rs
 +++ b/crates/language/src/language.rs
-@@ -901,6 +901,7 @@
+@@ -901,6 +901,7 @@ where
                              error,
                              prev_downloaded_binary.path
                          );
@@ -142,6 +145,7 @@ diff --git a/crates/language/src/language.rs b/crates/language/src/language.rs
                      } else {
                          delegate.update_status(
 diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_search.rs
+index 533f096..57b0417 100644
 --- a/crates/search/src/project_search.rs
 +++ b/crates/search/src/project_search.rs
 @@ -1,3 +1,6 @@
@@ -151,7 +155,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
  use crate::{
      BufferSearchBar, EXCLUDE_PLACEHOLDER, FocusSearch, HighlightKey, INCLUDE_PLACEHOLDER,
      NextHistoryQuery, PreviousHistoryQuery, REPLACE_PLACEHOLDER, ReplaceAll, ReplaceNext,
-@@ -113,6 +116,7 @@
+@@ -111,6 +114,7 @@ impl Global for ActiveSettings {}
  
  pub fn init(cx: &mut App) {
      cx.set_global(ActiveSettings::default());
@@ -159,7 +163,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      cx.observe_new(|workspace: &mut Workspace, _window, _cx| {
          register_workspace_action(workspace, move |search_bar, _: &Deploy, window, cx| {
              search_bar.focus_search(window, cx);
-@@ -232,12 +236,18 @@
+@@ -230,12 +234,18 @@ pub fn init(cx: &mut App) {
          });
          workspace.register_action(
              move |workspace, action: &zed_actions::search::NewSearchInDirectory, window, cx| {
@@ -184,7 +188,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  cx.notify();
              },
          );
-@@ -257,6 +267,7 @@
+@@ -255,6 +265,7 @@ pub struct ProjectSearch {
      pub excerpts: Entity<MultiBuffer>,
      pub pending_search: Option<Task<Option<SearchResults<SearchResult>>>>,
      pub match_ranges: Vec<Range<Anchor>>,
@@ -192,11 +196,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      pub(crate) active_query: Option<SearchQuery>,
      last_search_query_text: Option<String>,
      pub search_id: usize,
-@@ -271,6 +282,28 @@
-     _excerpts_subscription: Subscription,
+@@ -270,6 +281,28 @@ pub struct ProjectSearch {
      _workspace_subscription: Option<Subscription>,
  }
-+
+ 
 +type BufferMatches = Arc<Vec<Range<text::Anchor>>>;
 +
 +#[derive(Default)]
@@ -218,10 +221,11 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +
 +type SidebarExcerptAction =
 +    fn(&mut ProjectSearchView, &mut Window, &mut Context<ProjectSearchView>);
- 
++
  #[derive(Clone, Copy, Debug, PartialEq, Eq)]
  enum SearchMode {
-@@ -380,6 +413,10 @@
+     Manual,
+@@ -378,6 +411,10 @@ pub struct ProjectSearchView {
      regex_language: Option<Arc<Language>>,
      debounced_search: Option<Task<()>>,
      last_search_signature: Option<SearchSignature>,
@@ -232,7 +236,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      _subscriptions: Vec<Subscription>,
  }
  
-@@ -392,6 +429,7 @@
+@@ -390,6 +427,7 @@ pub struct ProjectSearchSettings {
  pub struct ProjectSearchBar {
      active_project_search: Option<Entity<ProjectSearchView>>,
      subscription: Option<Subscription>,
@@ -240,7 +244,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
  }
  
  impl ProjectSearch {
-@@ -411,6 +449,7 @@
+@@ -409,6 +447,7 @@ impl ProjectSearch {
              excerpts,
              pending_search: Default::default(),
              match_ranges: Default::default(),
@@ -248,7 +252,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              active_query: None,
              last_search_query_text: None,
              search_id: 0,
-@@ -441,6 +480,7 @@
+@@ -439,6 +478,7 @@ impl ProjectSearch {
                  excerpts,
                  pending_search: Default::default(),
                  match_ranges: self.match_ranges.clone(),
@@ -256,7 +260,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  active_query: self.active_query.clone(),
                  last_search_query_text: self.last_search_query_text.clone(),
                  search_id: self.search_id,
-@@ -502,6 +542,18 @@
+@@ -500,6 +540,18 @@ impl ProjectSearch {
          workspace: Option<&Entity<Workspace>>,
          cx: &mut Context<Self>,
      ) {
@@ -275,20 +279,20 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          let stale_buffer_ids = self
              .excerpts
              .read(cx)
-@@ -527,6 +579,12 @@
-         }
- 
+@@ -527,6 +579,12 @@ impl ProjectSearch {
          cx.notify();
-+    }
-+
+     }
+ 
 +    fn match_count(&self) -> usize {
 +        self.sidebar_results
 +            .as_ref()
 +            .map_or(self.match_ranges.len(), |results| results.count)
-     }
- 
++    }
++
      fn cursor(&self, kind: SearchInputKind) -> &SearchHistoryCursor {
-@@ -569,6 +627,13 @@
+         match kind {
+             SearchInputKind::Query => &self.search_history_cursor,
+@@ -567,6 +625,13 @@ impl ProjectSearch {
          }
          self.reuses_excerpts = true;
          self.results_refreshed = false;
@@ -302,7 +306,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          self.search_state = SearchState::Running {
              activity: SearchActivity::Searching,
              previous_completion: if retains_verdict {
-@@ -591,6 +656,9 @@
+@@ -589,6 +654,9 @@ impl ProjectSearch {
  
      fn clear(&mut self, cx: &mut Context<Self>) {
          self.pending_search = None;
@@ -312,7 +316,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          self.match_ranges.clear();
          self.excerpts.update(cx, |excerpts, cx| excerpts.clear(cx));
          self.search_state = SearchState::Idle;
-@@ -663,6 +731,14 @@
+@@ -661,6 +729,14 @@ async fn consume_search_stream(
      project_search_turning_into_text_finder: Arc<AtomicBool>,
      cx: &mut AsyncApp,
  ) -> Option<SearchResults<SearchResult>> {
@@ -327,12 +331,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      let reuse_excerpts = project_search
          .read_with(cx, |project_search, _| project_search.reuses_excerpts)
          .ok()?;
-@@ -798,6 +874,72 @@
-         .ok()?;
- 
+@@ -798,6 +874,72 @@ async fn consume_search_stream(
      None
-+}
-+
+ }
+ 
 +// The tree and preview tabs already use buffer anchors, so streaming results do not
 +// need excerpts or an editor display map. Build them only for editor-based commands.
 +async fn consume_sidebar_search(
@@ -397,10 +399,12 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +            cx.notify();
 +        })
 +        .ok()
- }
- 
++}
++
  struct ReusedResults {
-@@ -1069,9 +1211,7 @@
+     previous_groups: Peekable<std::vec::IntoIter<(PathKey, Range<usize>)>>,
+     previous_ranges: Vec<Range<Anchor>>,
+@@ -1065,9 +1207,7 @@ impl Render for ProjectSearchView {
              let model = self.entity.read(cx);
  
              let heading_text = match model.search_state {
@@ -411,7 +415,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  SearchState::Running {
                      activity: SearchActivity::WaitingForScan,
                      ..
-@@ -1319,7 +1459,16 @@
+@@ -1315,7 +1455,16 @@ impl ProjectSearchView {
          window: &mut Window,
          cx: &mut Context<Self>,
      ) {
@@ -429,7 +433,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      }
  
      fn toggle_filters(&mut self, cx: &mut Context<Self>) {
-@@ -1410,6 +1559,11 @@
+@@ -1406,6 +1555,11 @@ impl ProjectSearchView {
              return;
          }
          self.pending_replace_next = false;
@@ -441,7 +445,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          if let Some(last_search_query_text) = &self.entity.read(cx).last_search_query_text
              && self.query_editor.read(cx).text(cx) != *last_search_query_text
          {
-@@ -1435,7 +1589,8 @@
+@@ -1431,7 +1585,8 @@ impl ProjectSearchView {
                      editor.replace(mat, &query, SearchToken::default(), window, cx);
                  }
              });
@@ -451,7 +455,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          }
      }
  
-@@ -1453,6 +1608,11 @@
+@@ -1449,6 +1604,11 @@ impl ProjectSearchView {
              return;
          }
          self.pending_replace_all = false;
@@ -463,7 +467,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          if self.active_match_index.is_none() {
              return;
          }
-@@ -1482,6 +1642,113 @@
+@@ -1478,6 +1638,113 @@ impl ProjectSearchView {
          self.entity.update(cx, |model, _cx| {
              model.match_ranges = match_ranges;
          });
@@ -577,7 +581,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      }
  
      fn toggle_all_search_results(
-@@ -1511,6 +1778,17 @@
+@@ -1507,6 +1774,17 @@ impl ProjectSearchView {
          window: &mut Window,
          cx: &mut Context<Self>,
          settings: Option<ProjectSearchSettings>,
@@ -595,7 +599,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      ) -> Self {
          let project;
          let excerpts;
-@@ -1586,6 +1864,8 @@
+@@ -1582,6 +1860,8 @@ impl ProjectSearchView {
                                              {
                                                  cx.notify();
                                              }
@@ -604,7 +608,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                                              this.entity.update(cx, |model, cx| model.clear(cx));
                                              this.results_editor.update(cx, |editor, cx| {
                                                  editor.scroll(Point::default(), window, cx);
-@@ -1614,6 +1894,9 @@
+@@ -1610,6 +1890,9 @@ impl ProjectSearchView {
              let mut editor = Editor::for_multibuffer(excerpts, Some(project.clone()), window, cx);
              editor.set_searchable(false);
              editor.set_in_project_search(true);
@@ -614,7 +618,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              editor
          });
          subscriptions.push(cx.observe(&results_editor, |_, _, cx| cx.emit(ViewEvent::UpdateTab)));
-@@ -1718,6 +2001,10 @@
+@@ -1714,6 +1997,10 @@ impl ProjectSearchView {
              regex_language: None,
              debounced_search: None,
              last_search_signature: None,
@@ -625,7 +629,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              _subscriptions: subscriptions,
          };
  
-@@ -1754,6 +2041,9 @@
+@@ -1750,6 +2037,9 @@ impl ProjectSearchView {
          window: &mut Window,
          cx: &mut Context<Workspace>,
      ) {
@@ -635,7 +639,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          let existing = workspace
              .active_pane()
              .read(cx)
-@@ -1829,19 +2119,7 @@
+@@ -1825,19 +2115,7 @@ impl ProjectSearchView {
          window: &mut Window,
          cx: &mut Context<Workspace>,
      ) {
@@ -656,36 +660,17 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
  
          let search = if let Some(existing) = existing {
              workspace.activate_item(&existing, true, true, window, cx);
-@@ -1874,43 +2152,67 @@
+@@ -1870,43 +2148,67 @@ impl ProjectSearchView {
          };
  
          search.update(cx, |search, cx| {
 -            search.replace_enabled |= action.replace_enabled;
 -            if let Some(regex) = action.regex {
 -                search.set_search_option_enabled(SearchOptions::REGEX, regex, cx);
-+            search.configure(action, query_seed, window, cx)
-+        });
-+    }
-+
-+    fn query_seed(
-+        workspace: &mut Workspace,
-+        window: &mut Window,
-+        cx: &mut Context<Workspace>,
-+    ) -> Option<QuerySeed> {
-+        workspace.active_item(cx).and_then(|item| {
-+            if let Some(buffer_search_query) = buffer_search_query(workspace, item.as_ref(), cx) {
-+                return Some(QuerySeed::Query(buffer_search_query));
-             }
+-            }
 -            if let Some(case_sensitive) = action.case_sensitive {
 -                search.set_search_option_enabled(SearchOptions::CASE_SENSITIVE, case_sensitive, cx);
-+
-+            let editor = item.act_as::<Editor>(cx)?;
-+            let query = editor.query_suggestion(None, window, cx);
-+            if query.is_empty() {
-+                None
-+            } else {
-+                Some(QuerySeed::Text(query))
-             }
+-            }
 -            if let Some(whole_word) = action.whole_word {
 -                search.set_search_option_enabled(SearchOptions::WHOLE_WORD, whole_word, cx);
 -            }
@@ -707,13 +692,32 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 -                    .included_files_editor
 -                    .update(cx, |editor, cx| editor.set_text(included_files, window, cx));
 -                search.filters_enabled = true;
--            }
++            search.configure(action, query_seed, window, cx)
++        });
++    }
++
++    fn query_seed(
++        workspace: &mut Workspace,
++        window: &mut Window,
++        cx: &mut Context<Workspace>,
++    ) -> Option<QuerySeed> {
++        workspace.active_item(cx).and_then(|item| {
++            if let Some(buffer_search_query) = buffer_search_query(workspace, item.as_ref(), cx) {
++                return Some(QuerySeed::Query(buffer_search_query));
+             }
 -            if let Some(excluded_files) = action.excluded_files.as_deref() {
 -                search
 -                    .excluded_files_editor
 -                    .update(cx, |editor, cx| editor.set_text(excluded_files, window, cx));
 -                search.filters_enabled = true;
--            }
++
++            let editor = item.act_as::<Editor>(cx)?;
++            let query = editor.query_suggestion(None, window, cx);
++            if query.is_empty() {
++                None
++            } else {
++                Some(QuerySeed::Text(query))
+             }
 -            search.focus_query_editor(window, cx)
 -        });
 +        })
@@ -759,7 +763,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      }
  
      fn prompt_to_save_if_dirty_then_search(
-@@ -2002,6 +2304,8 @@
+@@ -1998,6 +2300,8 @@ impl ProjectSearchView {
                  self.pending_replace_all = false;
              }
              self.last_search_signature = Some(signature);
@@ -768,7 +772,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              self.entity
                  .update(cx, |model, cx| model.search(query, mode, same_inputs, cx));
          }
-@@ -2384,11 +2688,42 @@
+@@ -2380,11 +2684,42 @@ impl ProjectSearchView {
                  s.select_ranges([cursor..cursor])
              });
          });
@@ -812,7 +816,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          let model = self.entity.read(cx);
          let phase = model.phase;
          let concluded_no_results = model.search_state.no_results_so_far();
-@@ -2452,17 +2787,6 @@
+@@ -2448,17 +2783,6 @@ impl ProjectSearchView {
                  }
              }
          }
@@ -830,7 +834,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
      }
  
      fn update_match_index(&mut self, cx: &mut Context<Self>) {
-@@ -2494,6 +2818,9 @@
+@@ -2490,6 +2814,9 @@ impl ProjectSearchView {
          active_index: Option<usize>,
          cx: &mut App,
      ) {
@@ -840,7 +844,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          self.results_editor.update(cx, |editor, cx| {
              editor.highlight_background(
                  HighlightKey::ProjectSearchView,
-@@ -2583,9 +2910,11 @@
+@@ -2579,9 +2906,11 @@ impl ProjectSearchView {
      }
  
      fn move_focus_to_results(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -855,7 +859,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              cx.stop_propagation();
              self.focus_results_editor(window, cx)
          }
-@@ -2673,6 +3002,7 @@
+@@ -2669,6 +2998,7 @@ impl ProjectSearchBar {
          Self {
              active_project_search: None,
              subscription: None,
@@ -863,11 +867,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          }
      }
  
-@@ -2746,6 +3076,15 @@
-                 Some(index) => index,
+@@ -2743,6 +3073,15 @@ impl ProjectSearchBar {
                  None => return,
              };
-+
+ 
 +            if let Some(focus) = &project_view.sidebar_results_focus
 +                && (direction == Direction::Next && current_index + 1 == views.len()
 +                    || direction == Direction::Prev && current_index == 0)
@@ -876,10 +879,11 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +                cx.stop_propagation();
 +                return;
 +            }
- 
++
              let new_index = match direction {
                  Direction::Next => (current_index + 1) % views.len(),
-@@ -3048,9 +3387,11 @@
+                 Direction::Prev if current_index == 0 => views.len() - 1,
+@@ -3044,9 +3383,11 @@ impl Render for ProjectSearchBar {
  
          let input_base_styles = |panel: InputPanel| {
              input_base_styles(search.border_color_for(panel, cx), |div| match panel {
@@ -891,7 +895,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          };
          let theme_colors = cx.theme().colors();
          let project_search = search.entity.read(cx);
-@@ -3064,7 +3405,7 @@
+@@ -3060,7 +3401,7 @@ impl Render for ProjectSearchBar {
              (Some(query), Some(previous_query))
                  if query.as_str() == previous_query
                      && project_search.search_state.no_results_so_far()
@@ -900,7 +904,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              {
                  Some(Color::Error)
              }
-@@ -3075,7 +3416,7 @@
+@@ -3071,7 +3412,7 @@ impl Render for ProjectSearchBar {
              .active_match_index
              .and_then(|index| {
                  let index = index + 1;
@@ -909,7 +913,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  if match_quantity > 0 {
                      debug_assert!(match_quantity >= index);
                      if limit_reached {
-@@ -3099,7 +3440,7 @@
+@@ -3095,7 +3436,7 @@ impl Render for ProjectSearchBar {
              .on_action(
                  cx.listener(|this, action, window, cx| this.next_history_query(action, window, cx)),
              )
@@ -918,7 +922,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  &search.query_editor,
                  color_override,
                  cx,
-@@ -3181,21 +3522,17 @@
+@@ -3177,21 +3518,17 @@ impl Render for ProjectSearchBar {
                              }),
                      )
                      .when(limit_reached, |this| {
@@ -943,7 +947,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                      .on_click(cx.listener(|this, _, window, cx| {
                          this.toggle_filters(window, cx);
                      }))
-@@ -3208,12 +3545,7 @@
+@@ -3204,12 +3541,7 @@ impl Render for ProjectSearchBar {
                      .tooltip({
                          let focus_handle = focus_handle.clone();
                          move |_window, cx| {
@@ -957,7 +961,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                          }
                      }),
              )
-@@ -3230,7 +3562,7 @@
+@@ -3226,7 +3558,7 @@ impl Render for ProjectSearchBar {
                  cx,
                  Self::toggle_replace,
              ))
@@ -966,7 +970,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
  
          let is_collapsed = search.results_editor.read(cx).has_any_buffer_folded(cx);
  
-@@ -3262,7 +3594,7 @@
+@@ -3253,7 +3585,7 @@ impl Render for ProjectSearchBar {
              .pl_0p5()
              .w_full()
              .gap_2()
@@ -975,7 +979,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              .child(query_column)
              .child(mode_column);
  
-@@ -3277,7 +3609,7 @@
+@@ -3268,7 +3600,7 @@ impl Render for ProjectSearchBar {
  
              let focus_handle = search.replacement_editor.read(cx).focus_handle(cx);
              let replace_actions = h_flex()
@@ -984,7 +988,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  .gap_1()
                  .child(render_local_action_button(
                      "project-search-replace-button",
-@@ -3303,7 +3635,7 @@
+@@ -3294,7 +3626,7 @@ impl Render for ProjectSearchBar {
              h_flex()
                  .w_full()
                  .gap_2()
@@ -993,7 +997,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
                  .child(replace_column)
                  .child(replace_actions)
          });
-@@ -3343,18 +3675,27 @@
+@@ -3334,18 +3666,27 @@ impl Render for ProjectSearchBar {
                      focus_handle,
                  ));
  
@@ -1033,7 +1037,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          });
  
          let mut key_context = KeyContext::default();
-@@ -3418,6 +3759,12 @@
+@@ -3409,6 +3750,12 @@ impl Render for ProjectSearchBar {
              .on_action(cx.listener(|this, action, window, cx| {
                  this.replace_all(action, window, cx);
              }))
@@ -1046,12 +1050,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              .when(search.filters_enabled, |this| {
                  this.on_action(cx.listener(|this, _: &ToggleIncludeIgnored, window, cx| {
                      this.toggle_search_option(SearchOptions::INCLUDE_IGNORED, window, cx);
-@@ -4363,6 +4710,288 @@
-             has_any_folded,
-             "Should report folds after manually folding one buffer"
+@@ -4356,6 +4703,305 @@ pub mod tests {
          );
-+    }
-+
+     }
+ 
 +    #[gpui::test]
 +    async fn test_search_panel_scrolls_while_large_results_are_streaming(cx: &mut TestAppContext) {
 +        init_test(cx);
@@ -1281,8 +1283,21 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +            assert!(pane.items().any(|item| item.item_id() == second));
 +        });
 +
++        assert_eq!(
++            cx.read(|cx| panel.read(cx).horizontal_scroll_for_test()),
++            (gpui::px(0.), gpui::px(0.)),
++        );
 +        perform_project_search(&search, "target", cx);
 +        let (bounds, before) = cx.read(|cx| panel.read(cx).viewport_for_test());
++        let (offset, maximum) = cx.read(|cx| panel.read(cx).horizontal_scroll_for_test());
++        assert_eq!(offset, gpui::px(0.));
++        assert!(maximum > gpui::px(0.));
++        cx.simulate_event(gpui::ScrollEvent {
++            position: bounds.center(),
++            delta: gpui::ScrollDelta::Pixels(gpui::point(gpui::px(-100.), gpui::px(0.))),
++            ..Default::default()
++        });
++        assert!(cx.read(|cx| panel.read(cx).horizontal_scroll_for_test().0) < gpui::px(0.));
 +        assert_eq!(before.start, 0);
 +        assert!((2..100).contains(&before.len()), "{before:?}");
 +        for _ in 0..8 {
@@ -1307,6 +1322,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +        });
 +
 +        perform_project_search(&search, "needle", cx);
++        assert_eq!(
++            cx.read(|cx| panel.read(cx).horizontal_scroll_for_test()),
++            (gpui::px(0.), gpui::px(0.)),
++        );
 +        search.update_in(cx, |view, window, cx| {
 +            assert!(view.entity.read(cx).excerpts.read(cx).is_empty());
 +            view.replacement_editor
@@ -1332,10 +1351,12 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
 +            assert_ne!(edits.read(cx).entity, view.entity);
 +            assert!(edits.read(cx).is_dirty(cx));
 +        });
-     }
- 
++    }
++
      #[perf]
-@@ -6630,10 +7259,7 @@
+     #[gpui::test]
+     async fn test_deploy_project_search_focus(cx: &mut TestAppContext) {
+@@ -6621,10 +7267,7 @@ pub mod tests {
                  "Include ignored option should be enabled"
              );
              let query_text = search_view.query_editor.read(cx).text(cx);
@@ -1347,7 +1368,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          });
  
          // Redeploy with only regex - unspecified options should be preserved.
-@@ -6716,10 +7342,7 @@
+@@ -6707,10 +7350,7 @@ pub mod tests {
  
          search_view.update_in(cx, |search_view, _window, cx| {
              let query_text = search_view.query_editor.read(cx).text(cx);
@@ -1359,7 +1380,7 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
          });
      }
  
-@@ -8953,11 +9576,7 @@
+@@ -8944,11 +9584,7 @@ pub mod tests {
          assert_eq!(match_count(&search, cx), 1);
  
          type_query("", cx);
@@ -1374,9 +1395,10 @@ diff --git a/crates/search/src/project_search.rs b/crates/search/src/project_sea
              .update(cx, |search_view, window, cx| {
 diff --git a/crates/search/src/project_search/search_panel.rs b/crates/search/src/project_search/search_panel.rs
 new file mode 100644
+index 0000000..4ceb784
 --- /dev/null
 +++ b/crates/search/src/project_search/search_panel.rs
-@@ -0,0 +1,1026 @@
+@@ -0,0 +1,1093 @@
 +use super::{
 +    ActiveSettings, BufferMatches, DeploySearch, ProjectSearch, ProjectSearchBar,
 +    ProjectSearchView, SidebarResults, ToggleFocus,
@@ -1385,8 +1407,8 @@ new file mode 100644
 +use editor::{Editor, EditorSettings};
 +use gpui::{
 +    Action, App, ClickEvent, Context, Entity, EventEmitter, FocusHandle, Focusable, KeyBinding,
-+    ListSizingBehavior, ScrollStrategy, Subscription, Task, UniformListScrollHandle, WeakEntity,
-+    Window, actions, div, px, uniform_list,
++    ListHorizontalSizingBehavior, ListSizingBehavior, ScrollStrategy, Subscription, Task,
++    UniformListScrollHandle, WeakEntity, Window, actions, div, px, uniform_list,
 +};
 +use language::Buffer;
 +use menu::{Confirm, SelectNext, SelectPrevious};
@@ -1402,7 +1424,7 @@ new file mode 100644
 +use text::{Anchor, BufferId, BufferSnapshot, Point, ToPoint};
 +use ui::{
 +    HighlightedLabel, IndentGuideColors, LIST_ITEM_INDENT_GUIDE_LEFT_OFFSET, ListItem,
-+    ListItemSpacing, Tooltip, indent_guides, prelude::*,
++    ListItemSpacing, ScrollAxes, Scrollbars, Tooltip, WithScrollbar, indent_guides, prelude::*,
 +};
 +use util::rel_path::RelPath;
 +use workspace::{
@@ -1460,10 +1482,12 @@ new file mode 100644
 +    name: SharedString,
 +    icon_path: PathBuf,
 +    matches: BufferMatches,
++    match_widths: Vec<usize>,
 +}
 +
 +struct PendingFile {
 +    file: SearchFile,
++    snapshot: BufferSnapshot,
 +    root: Option<(String, u64)>,
 +    path: Option<Arc<RelPath>>,
 +}
@@ -1498,12 +1522,14 @@ new file mode 100644
 +            (SharedString::from("未命名"), PathBuf::new(), None, None)
 +        };
 +        Self {
++            snapshot: buffer.read(cx).as_text_snapshot().clone(),
 +            file: SearchFile {
 +                id: buffer.read(cx).remote_id(),
 +                buffer,
 +                name,
 +                icon_path,
 +                matches,
++                match_widths: Vec::new(),
 +            },
 +            root,
 +            path,
@@ -1515,7 +1541,22 @@ new file mode 100644
 +    let mut directory = Directory::default();
 +    let mut files = Vec::with_capacity(pending_files.len());
 +
-+    for PendingFile { file, root, path } in pending_files {
++    for PendingFile {
++        mut file,
++        snapshot,
++        root,
++        path,
++    } in pending_files
++    {
++        file.match_widths = file
++            .matches
++            .iter()
++            .map(|range| {
++                let (start, end) = snippet_bounds(&snapshot, range.start.to_point(&snapshot));
++                let line_number_width = (start.row + 1).ilog10() as usize + 1;
++                (end.column - start.column) as usize + line_number_width
++            })
++            .collect();
 +        let mut parent = &mut directory;
 +        if let Some((root, id)) = root {
 +            parent = parent.children.entry((root, Some(id))).or_default();
@@ -1616,6 +1657,7 @@ new file mode 100644
 +    files: Vec<SearchFile>,
 +    collapsed: HashSet<Group>,
 +    rows: Vec<Row>,
++    widest_row: Option<usize>,
 +    selected: Option<usize>,
 +    scroll: UniformListScrollHandle,
 +    tree_refresh: Option<Task<()>>,
@@ -1676,6 +1718,7 @@ new file mode 100644
 +            files: Vec::new(),
 +            collapsed: HashSet::new(),
 +            rows: Vec::new(),
++            widest_row: None,
 +            selected: None,
 +            scroll: UniformListScrollHandle::new(),
 +            tree_refresh: None,
@@ -1721,6 +1764,12 @@ new file mode 100644
 +    }
 +
 +    #[cfg(test)]
++    pub(super) fn horizontal_scroll_for_test(&self) -> (Pixels, Pixels) {
++        let scroll = &self.scroll.0.borrow().base_handle;
++        (scroll.offset().x, scroll.max_offset().x)
++    }
++
++    #[cfg(test)]
 +    pub(super) fn viewport_for_test(&self) -> (gpui::Bounds<Pixels>, Range<usize>) {
 +        (
 +            self.scroll.0.borrow().base_handle.bounds(),
@@ -1740,6 +1789,7 @@ new file mode 100644
 +            self.directory = Directory::default();
 +            self.files.clear();
 +            self.rows.clear();
++            self.widest_row = None;
 +            self.match_count = 0;
 +            self.scroll
 +                .0
@@ -1800,7 +1850,7 @@ new file mode 100644
 +                return;
 +            };
 +
-+            let (directory, files, rows) = cx
++            let (directory, files, rows, widest_row) = cx
 +                .background_executor()
 +                .spawn(async move {
 +                    let (directory, files) = group_matches(files);
@@ -1814,7 +1864,8 @@ new file mode 100644
 +                        &collapsed,
 +                        &mut rows,
 +                    );
-+                    (directory, files, rows)
++                    let widest_row = widest_row(&rows, &files);
++                    (directory, files, rows, widest_row)
 +                })
 +                .await;
 +
@@ -1825,6 +1876,7 @@ new file mode 100644
 +                        panel.displayed_revision = revision;
 +                        panel.match_count = match_count;
 +                        let mut rows = rows;
++                        let mut widest = widest_row;
 +                        // Preserve changes to expansion made while the refresh was running.
 +                        if panel.collapse_changed_during_refresh {
 +                            rows.clear();
@@ -1837,11 +1889,13 @@ new file mode 100644
 +                                &panel.collapsed,
 +                                &mut rows,
 +                            );
++                            widest = self::widest_row(&rows, &files);
 +                        }
 +                        panel.keep_viewport(&rows, &files);
 +                        panel.directory = directory;
 +                        panel.files = files;
 +                        panel.rows = rows;
++                        panel.widest_row = widest;
 +                        if panel.files.is_empty() {
 +                            panel.collapsed.clear();
 +                        }
@@ -1905,6 +1959,7 @@ new file mode 100644
 +            &self.collapsed,
 +            &mut self.rows,
 +        );
++        self.widest_row = widest_row(&self.rows, &self.files);
 +        self.selected = self.selected.filter(|&index| index < self.rows.len());
 +        cx.notify();
 +    }
@@ -2097,6 +2152,7 @@ new file mode 100644
 +            .indent_level(row.depth)
 +            .indent_step_size(Self::indent_size(cx))
 +            .spacing(spacing)
++            .overflow_x()
 +            .selectable(false);
 +        let item = match &row.kind {
 +            RowKind::Directory(Group::Directory(_, path), name) => {
@@ -2116,7 +2172,6 @@ new file mode 100644
 +                    h_flex().h_6().min_w_0().child(
 +                        Label::new(name.clone())
 +                            .single_line()
-+                            .truncate()
 +                            .when(bold_folders, |label| {
 +                                label.weight(gpui::FontWeight::SEMIBOLD)
 +                            }),
@@ -2139,7 +2194,7 @@ new file mode 100644
 +                    h_flex()
 +                        .h_6()
 +                        .min_w_0()
-+                        .child(Label::new(file.name.clone()).single_line().truncate()),
++                        .child(Label::new(file.name.clone()).single_line()),
 +                )
 +                .end_slot(
 +                    Label::new(file.matches.len().to_string())
@@ -2163,9 +2218,7 @@ new file mode 100644
 +                                .color(Color::Muted),
 +                        )
 +                        .child(
-+                            HighlightedLabel::from_ranges(snippet, vec![highlight])
-+                                .single_line()
-+                                .truncate(),
++                            HighlightedLabel::from_ranges(snippet, vec![highlight]).single_line(),
 +                        ),
 +                )
 +            }
@@ -2199,9 +2252,23 @@ new file mode 100644
 +    }
 +}
 +
-+fn match_snippet(buffer: &BufferSnapshot, range: &Range<Anchor>) -> (String, Range<usize>, u32) {
-+    let start = range.start.to_point(buffer);
-+    let end = range.end.to_point(buffer);
++fn widest_row(rows: &[Row], files: &[SearchFile]) -> Option<usize> {
++    // UniformList measures one row at its natural width. Use text length and indentation
++    // to choose that row without laying out all the offscreen matches.
++    rows.iter()
++        .enumerate()
++        .max_by_key(|(_, row)| {
++            let text_width = match &row.kind {
++                RowKind::Directory(_, name) => name.len() + 4,
++                RowKind::File(file) => files[*file].name.len() + 8,
++                RowKind::Match { file, index } => files[*file].match_widths[*index] + 4,
++            };
++            row.depth * 2 + text_width
++        })
++        .map(|(index, _)| index)
++}
++
++fn snippet_bounds(buffer: &BufferSnapshot, start: Point) -> (Point, Point) {
 +    let line_end = buffer.line_len(start.row);
 +    let snippet_start = buffer.clip_point(
 +        Point::new(start.row, start.column.saturating_sub(40)),
@@ -2211,11 +2278,18 @@ new file mode 100644
 +        Point::new(start.row, line_end.min(start.column.saturating_add(200))),
 +        text::Bias::Right,
 +    );
++    (snippet_start, snippet_end)
++}
++
++fn match_snippet(buffer: &BufferSnapshot, range: &Range<Anchor>) -> (String, Range<usize>, u32) {
++    let start = range.start.to_point(buffer);
++    let end = range.end.to_point(buffer);
++    let (snippet_start, snippet_end) = snippet_bounds(buffer, start);
 +    let highlight_start = (start.column - snippet_start.column) as usize;
 +    let end_column = if start.row == end.row {
 +        end.column
 +    } else {
-+        line_end
++        snippet_end.column
 +    };
 +    let highlight_end =
 +        (end_column.min(snippet_end.column).max(start.column) - snippet_start.column) as usize;
@@ -2224,7 +2298,7 @@ new file mode 100644
 +}
 +
 +impl Render for ProjectSearchPanel {
-+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
++    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
 +        let model = self.search.read(cx).entity.read(cx);
 +        let status = if let Some(query) = &model.active_query {
 +            if model.pending_search.is_some() && self.files.is_empty() {
@@ -2344,8 +2418,23 @@ new file mode 100644
 +                            )
 +                        })
 +                        .with_sizing_behavior(ListSizingBehavior::Auto)
++                        .with_horizontal_sizing_behavior(
++                            ListHorizontalSizingBehavior::Unconstrained,
++                        )
++                        .with_width_from_item(self.widest_row)
 +                        .size_full()
 +                        .track_scroll(&self.scroll),
++                    )
++                    .custom_scrollbars(
++                        Scrollbars::always_visible(ScrollAxes::Horizontal)
++                            .tracked_scroll_handle(&self.scroll)
++                            .with_track_along(
++                                ScrollAxes::Horizontal,
++                                cx.theme().colors().panel_background,
++                            )
++                            .tracked_entity(cx.entity_id()),
++                        window,
++                        cx,
 +                    ),
 +            )
 +    }
@@ -2404,6 +2493,7 @@ new file mode 100644
 +    }
 +}
 diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
+index 58b1817..f83d749 100644
 --- a/crates/workspace/src/dock.rs
 +++ b/crates/workspace/src/dock.rs
 @@ -1,28 +1,26 @@
@@ -2443,7 +2533,7 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
  
  pub enum PanelEvent {
      ZoomIn,
-@@ -386,9 +384,43 @@
+@@ -378,9 +376,43 @@ struct PanelEntry {
      _subscriptions: [Subscription; 4],
  }
  
@@ -2490,7 +2580,7 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
  }
  
  pub(crate) const PANEL_SIZE_STATE_KEY: &str = "dock_panel_size";
-@@ -1382,114 +1414,193 @@
+@@ -1368,114 +1400,193 @@ impl Render for Dock {
      }
  }
  
@@ -2519,16 +2609,22 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
          Self {
 -            dock,
 -            _settings_subscription: settings_subscription,
--        }
--    }
--}
--
--impl Render for PanelButtons {
 +            docks,
 +            drop_target: None,
-+        }
-+    }
-+
+         }
+     }
+-}
+ 
+-impl Render for PanelButtons {
+-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+-        let dock = self.dock.read(cx);
+-        let active_index = dock.active_panel_index;
+-        let is_open = dock.is_open;
+-        let dock_position = dock.position;
+-
+-        let (menu_anchor, menu_attach) = match dock.position {
+-            DockPosition::Left => (Anchor::BottomLeft, Anchor::TopLeft),
+-            DockPosition::Bottom | DockPosition::Right => (Anchor::BottomRight, Anchor::TopRight),
 +    fn reorder(
 +        &mut self,
 +        source: &'static str,
@@ -2552,7 +2648,7 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
 +        order.retain(|item| item != source);
 +        let Some(index) = order.iter().position(|item| item == target) else {
 +            return;
-+        };
+         };
 +        order.insert(index + usize::from(after), source.into());
 +        if let Some(json) = serde_json::to_string(&order).log_err() {
 +            let db = KeyValueStore::global(cx);
@@ -2586,23 +2682,13 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
 +            })
 +    }
 +}
-+
-+impl Render for ActivityBar {
-     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
--        let dock = self.dock.read(cx);
--        let active_index = dock.active_panel_index;
--        let is_open = dock.is_open;
--        let dock_position = dock.position;
--
--        let (menu_anchor, menu_attach) = match dock.position {
--            DockPosition::Left => (Anchor::BottomLeft, Anchor::TopLeft),
--            DockPosition::Bottom | DockPosition::Right => (Anchor::BottomRight, Anchor::TopRight),
--        };
--
+ 
 -        let dock_entity = self.dock.clone();
 -        let workspace = dock.workspace.clone();
 -        let mut buttons: Vec<_> = dock
 -            .panel_entries
++impl Render for ActivityBar {
++    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
 +        let colors = cx.theme().colors().clone();
 +        let indicator = colors.border_focused;
 +        let app: &App = cx;
@@ -2789,7 +2875,7 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
                                                          workspace.toggle_dock_panel_flexible_size(
                                                              &dock_for_flex,
                                                              panel_for_flex.as_ref(),
-@@ -1520,90 +1631,209 @@
+@@ -1506,90 +1617,209 @@ impl Render for PanelButtons {
                                                              cx,
                                                          );
                                                      });
@@ -2912,20 +2998,6 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
 +                    })
              })
              .collect();
--
--        if dock_position == DockPosition::Right {
--            buttons.reverse();
--        }
--
--        let has_buttons = !buttons.is_empty();
--
--        h_flex()
--            .gap_1()
--            .when(
--                has_buttons
--                    && (dock.position == DockPosition::Bottom
--                        || dock.position == DockPosition::Right),
--                |this| this.child(Divider::vertical().color(DividerColor::Border)),
 +        buttons.extend([
 +            (
 +                "extensions",
@@ -2960,37 +3032,28 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
 +                saved_index.is_none(),
 +                saved_index.or(default_index).unwrap_or(usize::MAX),
 +                *key,
-             )
--            .children(buttons)
--            .when(has_buttons && dock.position == DockPosition::Left, |this| {
--                this.child(Divider::vertical().color(DividerColor::Border))
--            })
--    }
--}
--
--impl StatusItemView for PanelButtons {
--    fn set_active_pane_item(
--        &mut self,
--        _active_pane_item: Option<&dyn crate::ItemHandle>,
--        _window: &mut Window,
--        _cx: &mut Context<Self>,
--    ) {
--        // Nothing to do, panel buttons don't depend on the active center item
--    }
--
--    fn hide_setting(&self, _: &App) -> Option<HideStatusItem> {
--        // Panel buttons are hidden on a per-panel basis through each panel
--        // button's own context menu.
--        None
++            )
 +        });
-+
+ 
+-        if dock_position == DockPosition::Right {
+-            buttons.reverse();
 +        let bar = cx.entity_id();
 +        let visible_order: Arc<[_]> = buttons.iter().map(|(key, _, _)| *key).collect();
 +        let settings_at_bottom = visible_order.last() == Some(&"settings");
 +        let drop_target = self.drop_target.filter(|_| cx.has_active_drag());
 +        if drop_target.is_none() {
 +            self.drop_target = None;
-+        }
+         }
+-
+-        let has_buttons = !buttons.is_empty();
+-
+-        h_flex()
+-            .gap_1()
+-            .when(
+-                has_buttons
+-                    && (dock.position == DockPosition::Bottom
+-                        || dock.position == DockPosition::Right),
+-                |this| this.child(Divider::vertical().color(DividerColor::Border)),
 +        let guide_color = colors.border_focused;
 +
 +        v_flex()
@@ -3074,14 +3137,36 @@ diff --git a/crates/workspace/src/dock.rs b/crates/workspace/src/dock.rs
 +                                },
 +                            )
 +                    })),
-+            )
+             )
+-            .children(buttons)
+-            .when(has_buttons && dock.position == DockPosition::Left, |this| {
+-                this.child(Divider::vertical().color(DividerColor::Border))
+-            })
+-    }
+-}
+-
+-impl StatusItemView for PanelButtons {
+-    fn set_active_pane_item(
+-        &mut self,
+-        _active_pane_item: Option<&dyn crate::ItemHandle>,
+-        _window: &mut Window,
+-        _cx: &mut Context<Self>,
+-    ) {
+-        // Nothing to do, panel buttons don't depend on the active center item
+-    }
+-
+-    fn hide_setting(&self, _: &App) -> Option<HideStatusItem> {
+-        // Panel buttons are hidden on a per-panel basis through each panel
+-        // button's own context menu.
+-        None
      }
  }
  
 diff --git a/crates/workspace/src/multi_workspace.rs b/crates/workspace/src/multi_workspace.rs
+index ab5db52..48650c3 100644
 --- a/crates/workspace/src/multi_workspace.rs
 +++ b/crates/workspace/src/multi_workspace.rs
-@@ -2260,13 +2260,29 @@
+@@ -2350,7 +2350,7 @@ impl Render for MultiWorkspace {
                                      let new_width = if sidebar_on_right {
                                          window.bounds().size.width - e.event.position.x
                                      } else {
@@ -3090,10 +3175,10 @@ diff --git a/crates/workspace/src/multi_workspace.rs b/crates/workspace/src/mult
                                      };
                                      sidebar.set_width(Some(new_width), cx);
                                  }
-                             },
+@@ -2358,6 +2358,22 @@ impl Render for MultiWorkspace {
                          ))
                      },
-+                )
+                 )
 +                .child(
 +                    v_flex()
 +                        .h_full()
@@ -3109,13 +3194,15 @@ diff --git a/crates/workspace/src/multi_workspace.rs b/crates/workspace/src/mult
 +                                .min_h_0()
 +                                .child(workspace.read(cx).activity_bar.clone()),
 +                        ),
-                 )
++                )
                  .children(left_sidebar)
                  .child(
+                     div()
 diff --git a/crates/workspace/src/workspace.rs b/crates/workspace/src/workspace.rs
+index 6ceeb3a..d11e794 100644
 --- a/crates/workspace/src/workspace.rs
 +++ b/crates/workspace/src/workspace.rs
-@@ -48,7 +48,7 @@
+@@ -48,7 +48,7 @@ use client::{
      proto::{self, ErrorCode, PanelId, PeerId},
  };
  use collections::{HashMap, HashSet, TypeIdHashMap, hash_map};
@@ -3124,7 +3211,7 @@ diff --git a/crates/workspace/src/workspace.rs b/crates/workspace/src/workspace.
  use fs::Fs;
  use futures::{
      Future, FutureExt, StreamExt,
-@@ -1668,6 +1668,7 @@
+@@ -1666,6 +1666,7 @@ pub struct Workspace {
      active_pane: Entity<Pane>,
      last_active_center_pane: Option<WeakEntity<Pane>>,
      last_active_view_id: Option<proto::ViewId>,
@@ -3132,7 +3219,7 @@ diff --git a/crates/workspace/src/workspace.rs b/crates/workspace/src/workspace.
      status_bar: Entity<StatusBar>,
      pub(crate) modal_layer: Entity<ModalLayer>,
      toast_layer: Entity<ToastLayer>,
-@@ -2041,20 +2042,15 @@
+@@ -2039,19 +2040,15 @@ impl Workspace {
          let left_dock = Dock::new(DockPosition::Left, modal_layer.clone(), window, cx);
          let bottom_dock = Dock::new(DockPosition::Bottom, modal_layer.clone(), window, cx);
          let right_dock = Dock::new(DockPosition::Right, modal_layer.clone(), window, cx);
@@ -3147,17 +3234,16 @@ diff --git a/crates/workspace/src/workspace.rs b/crates/workspace/src/workspace.
              .flatten()
              .map(|mw| mw.downgrade());
          let status_bar = cx.new(|cx| {
--            let mut status_bar =
--                StatusBar::new(&center_pane.clone(), multi_workspace.clone(), window, cx);
+-            let mut status_bar = StatusBar::new(&center_pane, multi_workspace.clone(), window, cx);
 -            status_bar.add_left_item(left_dock_buttons, window, cx);
 -            status_bar.add_right_item(right_dock_buttons, window, cx);
 -            status_bar.add_right_item(bottom_dock_buttons, window, cx);
 -            status_bar
-+            StatusBar::new(&center_pane.clone(), multi_workspace.clone(), window, cx)
++            StatusBar::new(&center_pane, multi_workspace.clone(), window, cx)
          });
  
          let session_id = app_state.session.read(cx).id().to_owned();
-@@ -2168,6 +2164,7 @@
+@@ -2163,6 +2160,7 @@ impl Workspace {
              active_pane: center_pane.clone(),
              last_active_center_pane: Some(center_pane.downgrade()),
              last_active_view_id: None,
@@ -3166,9 +3252,10 @@ diff --git a/crates/workspace/src/workspace.rs b/crates/workspace/src/workspace.
              modal_layer,
              toast_layer,
 diff --git a/crates/zed/src/zed.rs b/crates/zed/src/zed.rs
+index 8b977fc..53b361a 100644
 --- a/crates/zed/src/zed.rs
 +++ b/crates/zed/src/zed.rs
-@@ -600,7 +600,6 @@
+@@ -596,7 +596,6 @@ pub fn initialize_workspace(app_state: Arc<AppState>, cx: &mut App) {
              }
          });
  
@@ -3176,7 +3263,7 @@ diff --git a/crates/zed/src/zed.rs b/crates/zed/src/zed.rs
          let diagnostic_summary =
              cx.new(|cx| diagnostics::items::DiagnosticIndicator::new(workspace, cx));
          let active_file_name = cx.new(|_| workspace::active_file_name::ActiveFileName::new());
-@@ -633,7 +632,6 @@
+@@ -629,7 +628,6 @@ pub fn initialize_workspace(app_state: Arc<AppState>, cx: &mut App) {
          let merge_conflict_indicator =
              cx.new(|cx| git_ui::MergeConflictIndicator::new(workspace, cx));
          workspace.status_bar().update(cx, |status_bar, cx| {
@@ -3184,7 +3271,7 @@ diff --git a/crates/zed/src/zed.rs b/crates/zed/src/zed.rs
              status_bar.add_left_item(lsp_button, window, cx);
              status_bar.add_left_item(diagnostic_summary, window, cx);
              status_bar.add_left_item(active_file_name, window, cx);
-@@ -777,6 +775,18 @@
+@@ -773,6 +771,18 @@ fn show_software_emulation_warning_if_needed(
  
  fn initialize_panels(window: &mut Window, cx: &mut Context<Workspace>) -> Task<anyhow::Result<()>> {
      cx.spawn_in(window, async move |workspace_handle, cx| {

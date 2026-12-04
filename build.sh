@@ -3,11 +3,11 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "$0")" && pwd)
 cache="$root/.artifacts"
-source_dir="$cache/upstream"
-release=1.30.2
+release=1.31.0
+source_dir="$cache/upstream-$release"
 source_archive="zedg-zh-cn-source-v$release.tar.gz"
-source_checksum=aa4e304986ceb389d568db8dc0bd22e9c8ac5b82ef6dc4b0e443ee219b4dda72
-toolchain=1.98.1
+source_checksum=29e3760a0cd6a3e7572182d7a467f806bbfa35f60b816b5928508048909b880a
+toolchain=1.100.0
 target=aarch64-apple-darwin
 patch="$root/patches/project-search.patch"
 mode=${1:-install}
@@ -73,7 +73,7 @@ if git apply --reverse --check "$patch" 2>/dev/null; then
 elif git apply --check "$patch"; then
   git apply "$patch"
 else
-  echo '无法应用项目搜索补丁。请清理 .artifacts/upstream 后重试。' >&2
+  echo "无法应用项目搜索补丁。请清理 .artifacts/upstream-$release 后重试。" >&2
   exit 1
 fi
 
